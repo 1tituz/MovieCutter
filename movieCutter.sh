@@ -1,32 +1,8 @@
 #!/bin/bash
 
-clear
-FIND () {
-echo -e "	Video Cutter"
-echo -e "	°°°°°°°°°°°°"
-echo
-echo
-read -p "	Videoname: " name
-mapfile -t filme < <(find . -type f -iname "*$name*")
-echo;echo;
-x=0
-for mov in "${filme[@]}"; do
-	mov=$(basename "$mov")
-	echo "	$x - "$mov""
-	((x++))
-done
-echo;echo;
-read -p "	Select: " slct
-slctMOV=$(echo "${filme[$slct]}")
-mpv "$slctMOV"
-echo;echo;
-CUT
-}
-
 FIND2 () {
 slctMOV=$(yad --file --title="Choose a video" --width=1200 --height=600)
 [ -z "$slctMOV" ] && exit 0
-
 
 WERTE
 }
